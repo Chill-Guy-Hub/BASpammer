@@ -1,0 +1,11 @@
+## Interface: 30300
+## Title: BASpammer
+## Author: Bigalex
+## X-Contributors: Chill Guy
+## Version: 1.04
+## Notes: Spam the specified text into the selected channel at the specified interval.
+## SavedVariablesPerCharacter: BASpammerDB
+## X-Original-Source: https://forum.wowcircle.com/showthread.php?t=876913
+
+BASpammer.xml
+BASpammer.lua
