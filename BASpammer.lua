@@ -24,7 +24,7 @@ local BASpammerRaidIconList = {
 
 function BASpammer_FillTable()
 	for i=1,10 do
-		BASpammerDB.Pattern[i] = "Empty"
+		BASpammerDB.Pattern[i] = BASpammerL.Empty
 	end
 	BASpammerDB.CheckedPattern = 1
 	BASpammerDB.Channel = 1
@@ -36,20 +36,33 @@ end
 
 function BASpammer_SetText()
 	if BASpammerDB.Tumbler == false then
-		BASpammerText:SetText("BASpammer |cffff0000Off|r")
+		BASpammerText:SetText("BASpammer |cffff0000" .. BASpammerL.Off .. "|r")
 	else
-		BASpammerText:SetText("BASpammer |cff00ff00On|r")
+		BASpammerText:SetText("BASpammer |cff00ff00" .. BASpammerL.On .. "|r")
 	end	
+end
+
+function BASpammer_LocalizeFrames()
+	BASpammerSettingTitleText21:SetText(BASpammerL.ChannelColon)
+	BASpammerSettingTitleText22:SetText(BASpammerL.PatternColon)
+	BASpammerSettingTitleText31:SetText(BASpammerL.TextColon)
+	BASpammerSettingTitleText32:SetText(BASpammerL.IntervalColon)
+	BASpammerSettingChanelEditBox:SetText(BASpammerL.Channel)
+	BASpammerSettingTextPatternEditBox:SetText(BASpammerL.Pattern)
+	BASpammerSettingTextSymbols:SetText(BASpammerL.Chars)
+	BASpammerSettingStartButton:SetText(BASpammerL.Start)
+	BASpammerSettingStoptButton:SetText(BASpammerL.Stop)
+	BASpammerSettingExitButton:SetText(BASpammerL.Exit)
 end
 
 function BASpammer:OnMouseDown(self, arg1)
 	if BASpammerDB.Flag == false then
 		BASpammer_FillTable()
 	end
-	BASpammerSettingTextPatternEditBox:SetText("Pattern " .. tostring(BASpammerDB.CheckedPattern))
+	BASpammerSettingTextPatternEditBox:SetText(BASpammerL.Pattern .. " " .. tostring(BASpammerDB.CheckedPattern))
 	BASpammerSettingTextBox:SetText(BASpammerDB.Pattern[BASpammerDB.CheckedPattern])
 	BASpammerSettingIntervalEditBox:SetText(tostring(BASpammerDB.Interval))
-	BASpammerSettingChanelEditBox:SetText("Channel " .. BASpammerDB.Channel)
+	BASpammerSettingChanelEditBox:SetText(BASpammerL.Channel .. " " .. BASpammerDB.Channel)
 	if ( arg1 == "RightButton" ) then  
 		if BASpammerSetting:IsShown() then
 			BASpammerSetting:Hide()
@@ -122,13 +135,13 @@ end
 local info = {}
 
 function TextPattern_OnClick(arg1)
-	BASpammerSettingTextPatternEditBox:SetText("Pattern " .. tostring(arg1))
+	BASpammerSettingTextPatternEditBox:SetText(BASpammerL.Pattern .. " " .. tostring(arg1))
 	BASpammerSettingTextBox:SetText(BASpammerDB.Pattern[arg1])
 	BASpammerDB.CheckedPattern = arg1
 end
 
 function BASpammerChannelsDropdown_OnClick(arg1)
-	BASpammerSettingChanelEditBox:SetText("Channel " .. arg1)
+	BASpammerSettingChanelEditBox:SetText(BASpammerL.Channel .. " " .. arg1)
 	BASpammerDB.Channel = arg1
 end
 
@@ -174,13 +187,13 @@ TextPatternDropdown.initialize = function(self, level)
 	if not level then return end
 	wipe(info)
 	for i =1,10 do
-		info.text = "Pattern" .. i
+		info.text = BASpammerL.Pattern .. " " .. i
 		info.arg1 = i
 		info.func = function(self, arg1, arg2, checked)
 			CloseDropDownMenus()
 			TextPattern_OnClick(arg1)
 		end
-		info.tooltipTitle = tostring("Pattern " .. i)
+		info.tooltipTitle = BASpammerL.Pattern .. " " .. i
 		info.tooltipText = BASpammerDB.Pattern[i]
 		UIDropDownMenu_AddButton(info);
 	end
@@ -240,7 +253,7 @@ function BASpammerSettingTextBox_OnTextChanged()
 	if strlen(BASpammerDB.Pattern[BASpammerDB.CheckedPattern]) > 255 then
 		BASpammerSettingTextBox:SetText(string.sub(BASpammerDB.Pattern[BASpammerDB.CheckedPattern],1,255))
 	end
-	BASpammerSettingTextSymbols:SetText("Chars: " .. tostring(strlen(BASpammerDB.Pattern[BASpammerDB.CheckedPattern])).."/255")	
+	BASpammerSettingTextSymbols:SetText(BASpammerL.Chars .. tostring(strlen(BASpammerDB.Pattern[BASpammerDB.CheckedPattern])).."/255")	
 end
 
 function BASpammerSettingTextBox_OnEnterPressed()
@@ -253,7 +266,8 @@ end
 
 function BASpammer_OnEvent(BASpammer_self, BASpammer_event, BASpammer_arg1, ...)
 	if( BASpammer_event == "ADDON_LOADED" and BASpammer_arg1 == "BASpammer") then
-		print("Addon " .. BASpammer_arg1 .. " loaded.");
+		print(string.format(BASpammerL.AddonLoaded, BASpammer_arg1));
+		BASpammer_LocalizeFrames()
 		BASpammer:SetupFrames()
 	end
 	if ( BASpammer_event == "VARIABLES_LOADED" ) then
@@ -363,10 +377,10 @@ function BASpammer:OnEnter()
 		GameTooltip_SetDefaultAnchor(BASpammerTooltip,BASpammer)
 		BASpammerTooltip:ClearLines()
 		BASpammerTooltip:SetHyperlink("|cff9d9d9d|Hitem::0:0:0:0:0:0:0:0|h[]|h|r")
-		BASpammerTooltip:AddLine("Spam on going!",0.77, 0.12, 0.23)
-		BASpammerTooltip:AddLine("Channel: " .. "|cffffffff" .. tostring(BASpammerDB.Channel) .."|r")
-		BASpammerTooltip:AddLine("Interval: " .. "|cffffffff" .. tostring(BASpammerDB.Interval) .." sec|r")
-		BASpammerTooltip:AddLine("Text:")
+		BASpammerTooltip:AddLine(BASpammerL.SpamOnGoing,0.77, 0.12, 0.23)
+		BASpammerTooltip:AddLine(BASpammerL.ChannelColon .. " " .. "|cffffffff" .. tostring(BASpammerDB.Channel) .."|r")
+		BASpammerTooltip:AddLine(BASpammerL.IntervalColon .. " " .. "|cffffffff" .. tostring(BASpammerDB.Interval) .. BASpammerL.Sec .. "|r")
+		BASpammerTooltip:AddLine(BASpammerL.TextColon)
 		BASpammerTooltip:AddLine(BASpammerDB.Pattern[BASpammerDB.CheckedPattern], 1, 1, 1, "true")
 		BASpammerTooltip:Show()
 	end
