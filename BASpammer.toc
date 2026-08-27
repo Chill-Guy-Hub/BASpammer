@@ -2,10 +2,14 @@
 ## Title: BASpammer
 ## Author: Bigalex
 ## X-Contributors: Chill Guy
-## Version: 1.04
+## Version: 1.05
 ## Notes: Spam the specified text into the selected channel at the specified interval.
+## Notes-ruRU: Отправляет указанный текст в выбранный канал через заданный интервал.
+## Notes-zhCN: 按设定的时间间隔向所选频道发送指定文本。
+## Notes-esES: Envía el texto especificado al canal seleccionado al intervalo indicado.
 ## SavedVariablesPerCharacter: BASpammerDB
 ## X-Original-Source: https://forum.wowcircle.com/showthread.php?t=876913
 
+Localization.lua
 BASpammer.xml
 BASpammer.lua

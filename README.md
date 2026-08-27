@@ -42,6 +42,26 @@ The only feature I have added so far is:
 
 The original addon did not allow achievement links to be inserted into the message. This repository adds support for linking achievements directly while composing the spam message.
 
+## Localization
+
+The addon supports the following languages:
+
+| Locale            | Language          | Notes                                             |
+| ----------------- | ----------------- | ------------------------------------------------- |
+| `enUS` / `enGB`   | English           | Default; also the fallback for unsupported locales |
+| `ruRU`            | Russian           | The original language of the addon                |
+| `zhCN`            | Chinese (Simplified) |                                                 |
+| `esES` / `esMX`   | Spanish           |                                                   |
+
+The client language is detected automatically at load time — no configuration needed. All user-facing strings live in a single file, `Localization.lua`, keyed by locale with English as the default. If your game client runs in a language not listed above, the addon simply falls back to English.
+
+Want to add or improve a translation?
+
+1. Open `Localization.lua` and copy an existing locale block (e.g. the Spanish one).
+2. Replace the locale check (e.g. `esES`) with the target locale and translate every value.
+3. Optionally, add a localized addon description in `BASpammer.toc` using the `## Notes-<locale>:` format (see the existing `## Notes-ruRU:` entry).
+4. Only the `Empty` string is special: it is the placeholder saved into new message template slots — keep it short.
+
 ## Original changelog
 
 ### Version 1.01
@@ -57,6 +77,10 @@ The original addon did not allow achievement links to be inserted into the messa
 
 ### Version 1.04
 - Added support for linking achievements in the input field.
+
+### Version 1.05
+- Added localization support: English, Russian, Simplified Chinese, Spanish.
+- Fixed the pattern selector showing "Channel" instead of "Pattern" as its initial label.
 
 ## Credits
 
